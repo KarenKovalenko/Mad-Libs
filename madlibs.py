@@ -1,4 +1,7 @@
 import random
+import textwrap
+
+FINAL_TITLE = 'Here is the story that you created!'
 
 def main():
 
@@ -101,9 +104,7 @@ def print_hospital_story():
     silly_word = get_string('Input a silly word: ')
     noun5 = get_string('Input a noun: ')
 
-    print('Here is the story that you created.\n '
-
-''f"""It was about {number} {measure_of_time} ago when I arrived at the hospital 
+    text = (f"""It was about {number} {measure_of_time} ago when I arrived at the hospital 
 in a {mode_of_transportation}. The hospital is a/an {adjective} place, 
 there are a lot of {adjective2} {noun} here. There are nurses here who have 
 {color} {part_of_the_body}. If someone wants to come into my room 
@@ -112,7 +113,10 @@ I told them that they have to {verb} first. I have decorated my room with {numbe
 {part_of_the_body2}. I heard that all doctors {verb2} {noun4} every day for breakfast. 
 The most {adjective3} thing about being in the hospital is the {silly_word} {noun5}!
 """)
-
+    formatted = textwrap.fill(text, width=50)
+    print(FINAL_TITLE)
+    print('------------------------------------')
+    print(formatted)
 
 def print_camping_story():
     person_name = get_string('Input a proper noun (Person Name): ')
@@ -133,9 +137,7 @@ def print_camping_story():
     silly_word = get_string('Input a silly word: ')
     noun2 = get_string('Input a noun: ')
 
-    print('Here is the story that you created.\n' 
-                 
-''f"""This weekend I am going camping with {person_name}. 
+    text = (f"""This weekend I am going camping with {person_name}. 
 I packed my lantern, sleeping bag, and {noun}. I am so {adjective} to {verb} in a tent. 
 I am {adjective2} we might see a(n) {animal}, I hear they’re kind of dangerous. 
 While we’re camping, we are going to hike, fish, and {verb2}. I have heard that the {color} 
@@ -143,6 +145,10 @@ lake is great for {verb3}. Then we will {adverb} hike through
 the forest for {number} {measure_of_time}. If I see a {color2} {animal2} while hiking, I am going 
 to bring it home as a pet! At night we will tell {number2} {silly_word} stories and roast 
 {noun2} around the campfire!!""")
+    formatted = textwrap.fill(text, width=50)
+    print(FINAL_TITLE)
+    print('------------------------------------')
+    print(formatted)
 
 
 def print_castle_story():
@@ -167,8 +173,7 @@ def print_castle_story():
     adjective5 = get_string('Input adjective: ')
     noun5 = get_string('Input a noun: ')
 
-    print('Here is the story that you created.\n '
-''f"""Dear {person_name}, I am writing to you from a {adjective} 
+    text = (f"""Dear {person_name}, I am writing to you from a {adjective} 
 castle in an enchanted forest. I found myself here one day after going for a ride 
 on a {color} {animal} in {place}. There are {adjective2} {magical_creature}
 and {adjective3} {magical_creature2} here! In the {room} there is 
@@ -176,7 +181,10 @@ a pool full of {noun}. I fall asleep each night on a {noun2} of {noun3} and
 dream of {adjective4} {noun4}. It feels as though I have lived here for 
 {number} {measure_of_time}. I hope one day you can visit, although the only way to get
 here now is {verb} on a {adjective5} {noun5}!!""")
-
+    formatted = textwrap.fill(text, width=50)
+    print(FINAL_TITLE)
+    print('------------------------------------')
+    print(formatted)
 
 def random_story():
 
