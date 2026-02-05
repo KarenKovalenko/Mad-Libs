@@ -1,3 +1,6 @@
+IMPORTANT
+All changes and bug fixes have been made in the "fixed project" branch. Please review this branch immediately.
+
 # Madlibs Story Generator
 
 This is a Python project that generates funny stories based on user input. Users can choose between three story types: Hospital, Camping, or Castle, or select a random story. The program asks for numbers, nouns, adjectives, verbs (including those ending with -ing), and adverbs (ending with -ly) to create the story.
