@@ -1,15 +1,17 @@
+import random
+
 def main():
 
     while True:
         try:
             user_pick = int(input(
                 "Which story do you want? Enter the number 1-3, or '4' for random story.Enter 5 for exit.\n"
-                "1.Hospital\n2.Camping\n3.Castle\n4.Random story\n5.Exit: "))
-            if user_pick > 5 or user_pick < 1:
+                "1.Hospital\n2.Camping\n3.Castle\n4.Random story\n5.Exit:\n> "))
+            if user_pick not in range(1, 6):
                 raise ValueError
             break
         except ValueError:
-            print("Error! There must be number(1,2,3,4 or 5). Try again")
+            print("Error! Please enter a number from 1 to 5.")
 
     if user_pick == 1:
         print_hospital_story()
@@ -19,8 +21,9 @@ def main():
         print_castle_story()
     elif user_pick == 4:
         random_story()
-    elif user_pick == 5:
-        print('Goodbye')
+    else:
+        print("Goodbye! Thanks for playing!")
+        return
 
 
 def get_string(prompt):
@@ -39,44 +42,47 @@ def get_string(prompt):
 
 def get_ing_string(prompt):
     while True:
-        value = input(prompt).strip()
+        value = input(prompt).strip().lower()
 
-        if value == "":
-            print("There should be a string here.")
-        elif value.isdigit():
+        if not value:
             print("There should be a string here.")
         elif not value.isalpha():
-            print("Only letters are allowed. No numbers or symbols.")
+            print("Only letters are allowed.")
         elif not value.endswith("ing"):
             print("The word must end with 'ing'.")
         else:
             return value
 
 
+
 def get_ly_string(prompt):
     while True:
-        value = input(prompt).strip()
+        value = input(prompt).strip().lower()
 
-        if value == "":
-            print("There should be a string here.")
-        elif value.isdigit():
-            print("There should be a string here.")
+        if not value:
+            print("Input cannot be empty.")
+        elif not value.isalpha():
+            print("Only letters are allowed.")
         elif not value.endswith("ly"):
             print("The word must end with 'ly'.")
-        elif not value.isalpha():
-            print("Only letters are allowed. No numbers or symbols.")
         else:
             return value
 
 
-def print_hospital_story():
+def get_positive_int(prompt):
     while True:
         try:
-            number = int(input('Input a number: '))
-            break
+            value = int(input(prompt))
+            if value < 0:
+                raise ValueError
+            return value
         except ValueError:
-            print('There should be a number here.')
+            print("Please enter a positive whole number.")
 
+
+def print_hospital_story():
+
+    number = get_positive_int('Input a number: ')
     measure_of_time = get_string('Input measure of time: ')
     mode_of_transportation = get_string('Input mode of transportation: ')
     adjective = get_string('Input adjective: ')
@@ -85,14 +91,7 @@ def print_hospital_story():
     color = get_string('Input a color: ')
     part_of_the_body = get_string('Input part of the body: ')
     verb = get_string('Input a verb: ')
-
-    while True:
-        try:
-            number2 = int(input('Input a number: '))
-            break
-        except ValueError:
-            print('There should be a number here.')
-
+    number2 = get_positive_int('Input a number: ')
     noun2 = get_string('Input a noun: ')
     noun3 = get_string('Input a noun: ')
     part_of_the_body2 = get_string('Input part of the body: ')
@@ -102,10 +101,9 @@ def print_hospital_story():
     silly_word = get_string('Input a silly word: ')
     noun5 = get_string('Input a noun: ')
 
-    print(
-        f"""Here is the story that you created.
+    print('Here is the story that you created.\n '
 
-It was about {number} {measure_of_time} ago when I arrived at the hospital 
+''f"""It was about {number} {measure_of_time} ago when I arrived at the hospital 
 in a {mode_of_transportation}. The hospital is a/an {adjective} place, 
 there are a lot of {adjective2} {noun} here. There are nurses here who have 
 {color} {part_of_the_body}. If someone wants to come into my room 
@@ -113,56 +111,46 @@ I told them that they have to {verb} first. I have decorated my room with {numbe
 {noun2}. Today I talked to a doctor and they were wearing a {noun3} on their
 {part_of_the_body2}. I heard that all doctors {verb2} {noun4} every day for breakfast. 
 The most {adjective3} thing about being in the hospital is the {silly_word} {noun5}!
-"""
-    )
+""")
 
 
 def print_camping_story():
-    person_name = get_string('Input a proper noun (Person Name: ')
+    person_name = get_string('Input a proper noun (Person Name): ')
     noun = get_string('Input a noun: ')
     adjective = get_string('Input adjective (Feeling): ')
     verb = get_string('Input a verb: ')
     adjective2 = get_string('Input another adjective (Feeling) : ')
-    animal = get_string('Input a animal: ')
+    animal = get_string('Input an animal: ')
     verb2 = get_string('Input a verb: ')
     color = get_string('Input a color: ')
     verb3 = get_ing_string('Input a verb (ending in ing): ')
     adverb = get_ly_string('Input adverb (ending in ly): ')
-    while True:
-        try:
-            number = int(input('Input a number: '))
-            break
-        except ValueError:
-            print('There should be a number here.')
+    number = get_positive_int('Input a number: ')
     measure_of_time = get_string('Input measure of time: ')
     color2 = get_string('Input a color: ')
-    animal2 = get_string('Input a animal: ')
-    while True:
-        try:
-            number2 = int(input('Input a number: '))
-            break
-        except ValueError:
-            print('There should be a number here.')
+    animal2 = get_string('Input an animal: ')
+    number2 = get_positive_int('Input a number: ')
     silly_word = get_string('Input a silly word: ')
     noun2 = get_string('Input a noun: ')
 
-    return print('Here is the story that you created.\n '
-                 ''f"""This weekend I am going camping with {person_name}. 
-         I packed my lantern, sleeping bag, and {noun}. I am so {adjective} to {verb} in a tent. 
-         I am {adjective2} we might see a(n) {animal}, I hear they’re kind of dangerous. 
-         While we’re camping, we are going to hike, fish, and {verb2}. I have heard that the {color} 
-         lake is great for {verb3}. Then we will {adverb} hike through 
-         the forest for {number} {measure_of_time}. If I see a {color2} {animal2} while hiking, I am going 
-         to bring it home as a pet! At night we will tell {number2} {silly_word} stories and roast 
-         {noun2} around the campfire!!""")
+    print('Here is the story that you created.\n' 
+                 
+''f"""This weekend I am going camping with {person_name}. 
+I packed my lantern, sleeping bag, and {noun}. I am so {adjective} to {verb} in a tent. 
+I am {adjective2} we might see a(n) {animal}, I hear they’re kind of dangerous. 
+While we’re camping, we are going to hike, fish, and {verb2}. I have heard that the {color} 
+lake is great for {verb3}. Then we will {adverb} hike through 
+the forest for {number} {measure_of_time}. If I see a {color2} {animal2} while hiking, I am going 
+to bring it home as a pet! At night we will tell {number2} {silly_word} stories and roast 
+{noun2} around the campfire!!""")
 
 
 def print_castle_story():
-    person_name = get_string('Input a proper noun (Person Name: ')
+    person_name = get_string('Input a proper noun (Person Name): ')
     adjective = get_string('Input adjective: ')
     color = get_string('Input a color: ')
-    animal = get_string('Input a animal: ')
-    place = get_string('Input thr place: ')
+    animal = get_string('Input an animal: ')
+    place = get_string('Input the place: ')
     adjective2 = get_string('Input another adjective: ')
     magical_creature = get_string('Input the magical creature (Plural): ')
     adjective3 = get_string('Input another adjective: ')
@@ -173,30 +161,24 @@ def print_castle_story():
     noun3 = get_string('Input a noun(Plural): ')
     adjective4 = get_string('Input adjective: ')
     noun4 = get_string('Input a noun(Plural): ')
-    while True:
-        try:
-            number = int(input('Input a number: '))
-            break
-        except ValueError:
-            print('There should be a number here.')
+    number = get_positive_int('Input a number: ')
     measure_of_time = get_string('Input measure of time: ')
     verb = get_ing_string('Input a verb (ending in ing): ')
     adjective5 = get_string('Input adjective: ')
     noun5 = get_string('Input a noun: ')
 
-    return print('Here is the story that you created.\n '
-                 ''f"""Dear {person_name}, I am writing to you from a {adjective} 
-        castle in an enchanted forest. I found myself here one day after going for a ride 
-        on a {color} {animal} in {place}. There are {adjective2} {magical_creature}
-        and {adjective3} {magical_creature2} here! In the {room} there is 
-        a pool full of {noun}. I fall asleep each night on a {noun2} of {noun3} and 
-        dream of {adjective4} {noun4}. It feels as though I have lived here for 
-        {number} {measure_of_time}. I hope one day you can visit, although the only way to get
-        here now is {verb} on a {adjective5} {noun5}!!""")
+    print('Here is the story that you created.\n '
+''f"""Dear {person_name}, I am writing to you from a {adjective} 
+castle in an enchanted forest. I found myself here one day after going for a ride 
+on a {color} {animal} in {place}. There are {adjective2} {magical_creature}
+and {adjective3} {magical_creature2} here! In the {room} there is 
+a pool full of {noun}. I fall asleep each night on a {noun2} of {noun3} and 
+dream of {adjective4} {noun4}. It feels as though I have lived here for 
+{number} {measure_of_time}. I hope one day you can visit, although the only way to get
+here now is {verb} on a {adjective5} {noun5}!!""")
 
 
 def random_story():
-    import random
 
     story = random.randint(1, 3)
     if story == 1:
