@@ -33,10 +33,10 @@ def get_string(prompt):
     while True:
         value = input(prompt).strip()
 
-        if value == "":
+        if not value:
             print("There should be a string here.")
-        elif value.isdigit():
-            print("There should be a string here.")
+        elif " " in value:
+            print("Please enter only ONE word (no spaces).")
         elif not value.isalpha():
             print("Only letters are allowed. No numbers or symbols.")
         else:
@@ -49,6 +49,8 @@ def get_ing_string(prompt):
 
         if not value:
             print("There should be a string here.")
+        elif " " in value:
+            print("Please enter only ONE word (no spaces).")
         elif not value.isalpha():
             print("Only letters are allowed.")
         elif not value.endswith("ing"):
@@ -57,13 +59,14 @@ def get_ing_string(prompt):
             return value
 
 
-
 def get_ly_string(prompt):
     while True:
         value = input(prompt).strip().lower()
 
         if not value:
-            print("Input cannot be empty.")
+            print("There should be a string here.")
+        elif " " in value:
+            print("Please enter only ONE word (no spaces).")
         elif not value.isalpha():
             print("Only letters are allowed.")
         elif not value.endswith("ly"):
