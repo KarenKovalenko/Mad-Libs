@@ -77,13 +77,19 @@ def get_ly_string(prompt):
 
 def get_positive_int(prompt):
     while True:
+        user_input = input(prompt)
+
+        if " " in user_input:
+            print("Spaces are not allowed. Enter one number.")
+            continue
+
         try:
-            value = int(input(prompt))
-            if value < 0:
+            value = int(user_input)
+            if value <= 0:
                 raise ValueError
             return value
         except ValueError:
-            print("Please enter a positive whole number.")
+            print("Please enter a positive integer. Text, symbols, empty values, zero, and negative values are not allowed!")
 
 
 def print_hospital_story():
